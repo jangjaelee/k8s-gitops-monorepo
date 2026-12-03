@@ -74,7 +74,7 @@ jobs:
             ls /opt/hostedtoolcache/go/*/x64.complete; /opt/hostedtoolcache/go/*/x64/bin/go version
             # Playwright Chromium 의존 패키지(Dockerfile 목록)가 모두 깔렸는지
             for p in xvfb fonts-noto-color-emoji libnss3 libgbm1 libasound2t64 libatk-bridge2.0-0t64 libcups2t64 libxkbcommon0; do dpkg -s "$p" >/dev/null; done; echo "playwright deps ok"'
-      - uses: docker/login-action@81c6f93d4bc991e510b342a00b419b3bb4efc5c6 # v4.7.0
+      - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
         if: github.event_name != 'pull_request'
         with:
           registry: ghcr.io
