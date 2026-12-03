@@ -60,7 +60,7 @@ Kubernetes Secret 값은 어떤 형태로도 읽거나 출력하지 않는다. b
 | 8 | 값 주석 | 새 values 파일 첫 줄에 chart 이름·버전과 Argo CD 앱 경로 주석이 있는지 |
 | 9 | 클러스터 README | `cluster/<cluster>/` 아래 Application·values의 차트/버전, 앱 추가·삭제, 노출 호스트가 바뀌었으면 같은 PR에서 `cluster/<cluster>/README.md` 명세도 바뀌었는지. 빠졌으면 FAIL |
 
-`kubectl`은 셸 alias(kubecolor)일 수 있으니 `/opt/homebrew/bin/kubectl`을 직접 쓴다. home-k8s API 서버는 SSH 터널(`home-k8s` context)로만 닿고, rancher-desktop은 Rancher Desktop이 켜져 있을 때만 닿는다(`rancher-desktop` context). 연결이 안 되는 클러스터는 7번을 SKIP으로 적고 이유를 남긴다.
+`kubectl`은 셸 alias(kubecolor)일 수 있으니 `/opt/homebrew/bin/kubectl`을 직접 쓴다. home-k8s API 서버는 SSH 터널(`home-k8s` context)로만 닿는다. 연결이 안 되는 클러스터는 7번을 SKIP으로 적고 이유를 남긴다.
 
 ## 결과 처리
 
