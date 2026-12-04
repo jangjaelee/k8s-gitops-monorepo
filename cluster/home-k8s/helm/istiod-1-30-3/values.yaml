@@ -2,8 +2,7 @@
 # 리비전 기반 설치. 워크로드는 네임스페이스/리소스 라벨 istio.io/rev=1-30-3 으로 이 control plane을 선택한다.
 revision: 1-30-3
 # revision tag default → 이 리비전. 리비전 라벨이 없는 Gateway·GatewayClass 관리, istio-injection=enabled 호환
-revisionTags:
-  - default
+revisionTags: []        # 2026-12-04 카나리 2단계: default 태그를 1-32-1로 옮김
 pilot:
   autoscaleMin: 2         # HPA 최소 2 → 차트가 PDB(minAvailable 1)도 생성
   # 레플리카를 서로 다른 노드에 배치. Honor: taint 노드(control-plane, NotReady)는 계산에서 제외 →
