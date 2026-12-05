@@ -150,7 +150,7 @@ Client ──► 192.168.50.200 (Cilium LB IPAM, L2 ARP)
    kubectl apply -f $A/cert-manager-issuers.yaml
    kubectl apply -f $A/istio-base.yaml
    kubectl apply -f $A/istio-cni.yaml
-   kubectl apply -f $A/istiod-1-30-3.yaml
+   kubectl apply -f $A/istiod-1-32-1.yaml
    kubectl apply -f $A/gateways.yaml
    kubectl apply -f $A/argocd-config.yaml
    kubectl apply -f $A/argo-rollouts.yaml
@@ -174,13 +174,13 @@ Client ──► 192.168.50.200 (Cilium LB IPAM, L2 ARP)
 ## 앱을 Gateway에 붙이기
 
 ```yaml
-# 네임스페이스에 sidecar 주입 (Istio revision 1-30-3)
+# 네임스페이스에 sidecar 주입 (Istio revision 1-32-1)
 apiVersion: v1
 kind: Namespace
 metadata:
   name: my-app
   labels:
-    istio.io/rev: 1-30-3
+    istio.io/rev: 1-32-1
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
