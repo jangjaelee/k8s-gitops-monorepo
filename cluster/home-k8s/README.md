@@ -15,7 +15,7 @@
 | 컨테이너 런타임 | containerd 2.4.2 |
 | CNI | Cilium 1.20.2 — kube-proxy 대체, VXLAN, LB IPAM + L2 announcement, Local Redirect Policy |
 | GitOps | Argo CD v3.5.5 (chart argo-cd 10.10.5, `https://argocd.awx.kr`, Google 로그인) |
-| Service mesh | Istio 1.30.3→1.32.1 카나리 중: sidecar 모드 + istio-cni, revision `1-32-1`(tag `default`)·`1-30-3`(제거 예정) |
+| Service mesh | Istio 1.32.1 sidecar 모드 + istio-cni, revision `1-32-1`(tag `default`) |
 | Ingress | Gateway API v1.6.1 (Istio 구현), Gateway `istio-system/istio-gateway` |
 | 인증서 | cert-manager v1.20.2 + 사설 CA(`ClusterIssuer/homelab-ca`), `infralens.awx.kr`만 Let's Encrypt(`letsencrypt-prod`, DNS-01 acme-dns) |
 | 스토리지 | local-path-provisioner v0.0.37 (기본 StorageClass `local-path`, Retain) |
@@ -58,7 +58,6 @@ CNI나 Argo CD가 망가져도 Argo CD 없이 복구할 수 있게 Helm CLI로 �
 | cert-manager-issuers | system | cert-manager | 이 레포 path @ main | — | `manifests/cert-manager-issuers/` | 사설 CA `homelab-ca`, `letsencrypt-staging`·`letsencrypt-prod`(acmeDNS `auth.acme-dns.io`, 계정은 Vault `secret/cert-manager/acme-dns` → ExternalSecret `acme-dns-account`), 경보 `CertificateExpiringSoon`(21일)·`CertificateNotReady`(30분) |
 | istio-base | system | istio-system | istio/base 1.32.1 | 1.32.1 | `helm/istio-base/values.yaml` | `defaultRevision: 1-32-1` |
 | istio-cni | system | istio-system | istio/cni 1.32.1 | 1.32.1 | `helm/istio-cni/values.yaml` | Cilium 체이닝 |
-| istiod-1-30-3 | system | istio-system | istio/istiod 1.30.3 | 1.30.3 | `helm/istiod-1-30-3/values.yaml` | revision `1-30-3`(태그 없음, 제거 예정), replicas 2(HPA min 2, PDB, 노드 분산) |
 | istiod-1-32-1 | system | istio-system | istio/istiod 1.32.1 | 1.32.1 | `helm/istiod-1-32-1/values.yaml` | revision `1-32-1`, tag `default`, replicas 2(HPA min 2, PDB, 노드 분산) |
 | gateways | system | istio-system | 이 레포 path @ main | proxyv2 1.32.1 | `manifests/gateways/` | Gateway(HPA min 2·max 5, PDB, 노드 분산), 인증서, HTTP→HTTPS 리다이렉트 |
 | argocd-config | system | argo-cd | 이 레포 path @ main | — | `manifests/argocd/` | HTTPRoute `argocd.awx.kr` |
