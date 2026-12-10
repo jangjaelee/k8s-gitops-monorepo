@@ -38,6 +38,13 @@ admissionController:
   replicas: 1
 backgroundController:
   replicas: 1
+  # generate·mutate-existing 정책이 Secret을 다루도록 권한 추가(PM 요청 12-10)
+  rbac:
+    clusterRole:
+      extraResources:
+        - apiGroups: [""]
+          resources: [secrets]
+          verbs: [get, list, watch, create, update, patch, delete]
 cleanupController:
   replicas: 1
 reportsController:
