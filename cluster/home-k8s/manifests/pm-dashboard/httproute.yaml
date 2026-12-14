@@ -1,0 +1,19 @@
+# pm-dashboard.awx.kr → Service pm-dashboard:80 (Gateway listener https-pm-dashboard)
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: pm-dashboard
+  namespace: pm-dashboard
+spec:
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: istio-gateway
+      namespace: istio-system
+      sectionName: https-pm-dashboard
+  hostnames:
+    - pm-dashboard.awx.kr
+  rules:
+    - backendRefs:
+        - name: pm-dashboard
+          port: 80

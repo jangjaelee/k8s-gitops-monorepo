@@ -1,0 +1,20 @@
+# pm-dashboard.awx.kr은 집 LAN(192.168.50.0/24)에서만. Gateway Service가 externalTrafficPolicy: Local이라 원천 IP가 보존됨
+# 다른 호스트에는 영향 없음(hosts 조건). 되돌리기: 이 객체 삭제
+apiVersion: security.istio.io/v1
+kind: AuthorizationPolicy
+metadata:
+  name: pm-dashboard-lan-only
+  namespace: istio-system
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: istio-gateway
+  action: DENY
+  rules:
+    - to:
+        - operation:
+            hosts: ["pm-dashboard.awx.kr", "pm-dashboard.awx.kr:*"]
+      from:
+        - source:
+            notRemoteIpBlocks: ["192.168.50.0/24"]

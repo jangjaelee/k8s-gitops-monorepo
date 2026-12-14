@@ -114,8 +114,9 @@ Client ──► 192.168.50.200 (Cilium LB IPAM, L2 ARP)
 | `infralens.awx.kr` | `https-infralens` | `infralens-gateway-tls` | `infralens-test`·`infralens`의 HTTPRoute(InfraLens 쪽 관리) | InfraLens 앱·웹·Dex |
 | `kiali.awx.kr` | `https-kiali` | `kiali-gateway-tls` | `istio-system/kiali`(`manifests/gateways/httproute-kiali.yaml`) | Kiali |
 | `mimir.awx.kr` | `https-mimir` | `mimir-gateway-tls` | `mimir/mimir-gateway`(`manifests/mimir/httproute.yaml`) | Mimir(basic auth) |
+| `pm-dashboard.awx.kr` | `https-pm-dashboard` | `pm-dashboard-gateway-tls` | `pm-dashboard/pm-dashboard`(`manifests/pm-dashboard/httproute.yaml`) | PM 결정 대시보드. LAN만(`authorizationpolicy-pm-dashboard.yaml`), Argo CD 미적용 kubectl 직접 |
 
-- `vault.awx.kr`, `argocd.awx.kr`, `infralens.awx.kr`, `kiali.awx.kr`, `mimir.awx.kr`는 :80 요청을 https로 301 리다이렉트합니다(`manifests/gateways/http-redirect.yaml`).
+- `vault.awx.kr`, `argocd.awx.kr`, `infralens.awx.kr`, `kiali.awx.kr`, `mimir.awx.kr`, `pm-dashboard.awx.kr`는 :80 요청을 https로 301 리다이렉트합니다(`manifests/gateways/http-redirect.yaml`).
 - 호스트 전용 listener는 그 앱의 네임스페이스 하나에서만 HTTPRoute를 받습니다(`allowedRoutes` Selector). `https-infralens`만 예외로 `infralens-test`(시험 설치, Dex)와 `infralens`(PoC 설치) 두 곳에서 받습니다. 두 곳의 라우트가 같은 경로를 잡으면 Gateway API 규칙에 따라 먼저 만든 라우트가 이깁니다.
 - DNS A 레코드(hosting.co.kr)는 클러스터 안 Pod에서도 같은 주소로 풀립니다(CoreDNS → 노드 resolv.conf). Pod에서 LB IP로 나가는 연결은 Cilium이 Gateway Pod로 바로 보내므로, 앱 쪽 egress NetworkPolicy는 `ipBlock` 대신 istio-system의 Gateway Pod(`gateway.networking.k8s.io/gateway-name: istio-gateway`) :443을 허용해야 합니다.
 - LB IP `192.168.50.201–220`은 비어 있습니다(풀 `home-pool`).
